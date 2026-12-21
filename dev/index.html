@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c3229" />
+    <title>AgriVision · Exploration 3D</title>
+    <link rel="preload" as="font" type="font/woff2" href="/vendor/dm-sans.woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230c3229'/%3E%3Cpath fill='%23c3f479' d='M8 29Q2 8 31 5Q31 29 11 29L24 13Z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <defs>
+        <symbol id="i-leaf" viewBox="0 0 24 24">
+          <path d="M5 19C1 8 10 3 21 3c0 12-5 17-13 15M5 21l11-12" />
+        </symbol>
+        <symbol id="i-orbit" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <ellipse cx="12" cy="12" rx="11" ry="6" transform="rotate(-35 12 12)" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+          <path d="m12 3 10 6-10 6L2 9zm-10 12 10 6 10-6M2 12l10 6 10-6" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></symbol>
+        <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" /></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+        </symbol>
+        <symbol id="i-wind" viewBox="0 0 24 24">
+          <path d="M2 8h14c7 0 4-9 0-5M2 12h18M2 16h10c7 0 4 9 0 5" />
+        </symbol>
+        <symbol id="i-chip" viewBox="0 0 24 24">
+          <rect x="5" y="5" width="14" height="14" rx="3" />
+          <path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4" />
+          <rect x="9" y="9" width="6" height="6" rx="1" />
+        </symbol>
+        <symbol id="brand" viewBox="0 0 36 36">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M10 30C2 14 16 4 34 3c0 15-5 27-21 27 4-8 8-12 14-18-7 4-13 10-17 18Z"
+          />
+          <path fill="currentColor" stroke="none" d="M7 24C1 21 0 14 2 7c3 1 7 3 9 6-3 4-4 7-4 11Z" />
+        </symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24">
+          <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5m-9 5L3 7" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.8" />
+        </symbol>
+        <symbol id="i-history" viewBox="0 0 24 24">
+          <path d="M3 4v5h5M3 9a9 9 0 1 1 .1 6M12 7v5l3.5 2" />
+        </symbol>
+        <symbol id="i-lab" viewBox="0 0 24 24">
+          <path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 14h10" />
+        </symbol>
+        <symbol id="i-drone" viewBox="0 0 24 24">
+          <circle cx="5.5" cy="5.5" r="3.5" />
+          <circle cx="5.5" cy="18.5" r="3.5" />
+          <circle cx="18.5" cy="5.5" r="3.5" />
+          <circle cx="18.5" cy="18.5" r="3.5" />
+          <path d="m5 5 14 14M5 19 19 5" />
+        </symbol>
+        <symbol id="i-area" viewBox="0 0 24 24">
+          <path d="M3 3h18v18H3zM8 3v4m8-4v4M3 9h3m-3 6h3m6-3v9m0-9h9" />
+        </symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .5 6" /></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="i-mouse" viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="7" />
+          <path d="M12 6v4" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="header">
+      <a class="brand" href="/admin" aria-label="AgriVision, tableau de bord"
+        ><svg><use href="#brand" /></svg>AgriVision</a
+      >
+      <nav class="nav" aria-label="Navigation de la parcelle">
+        <button class="active" data-tab="explore">
+          <svg><use href="#i-cube" /></svg>Exploration 3D
+        </button>
+        <button data-tab="missions">
+          <svg><use href="#i-history" /></svg>Missions
+        </button>
+        <button data-tab="lab">
+          <svg><use href="#i-lab" /></svg>Laboratoire
+        </button>
+      </nav>
+      <div class="header-right">
+        <button id="ambientBtn" class="icon" title="Réduire les animations" aria-label="Réduire les animations">
+          <svg><use href="#i-orbit" /></svg>
+        </button>
+        <a href="/admin" class="dashboard-link"
+          ><svg class="flip"><use href="#i-arrow" /></svg>Tableau de bord</a
+        >
+      </div>
+    </header>
+    <main class="observatory">
+      <section class="map" aria-label="Parcelle virtuelle">
+        <div class="topline">
+          <div class="domain">
+            <h1>Domaine El Amal</h1>
+            <p>
+              <svg><use href="#i-pin" /></svg>Meknès, Maroc <i></i> Parcelle 04 <i></i> 12,4 ha
+            </p>
+          </div>
+          <div class="layers controls" role="group" aria-label="Couche de visualisation">
+            <button class="active" aria-pressed="true" data-layer="natural">
+              <svg><use href="#i-leaf" /></svg>Nature
+            </button>
+            <button aria-pressed="false" data-layer="health">
+              <svg><use href="#i-target" /></svg>Santé
+            </button>
+            <button aria-pressed="false" data-layer="wire">
+              <svg><use href="#i-grid" /></svg>Structure
+            </button>
+          </div>
+        </div>
+        <div class="arena">
+          <canvas
+            id="world"
+            aria-label="Maquette interactive de la ferme. Faites glisser pour pivoter et utilisez la molette pour zoomer."
+          ></canvas>
+          <div class="world-label" id="droneLabel"><i></i> Scout 01 <span id="droneAltitude">18 m</span></div>
+          <div class="hotspots" id="hotspots"></div>
+        </div>
+        <div class="conditions" title="Conditions simulées">
+          <span
+            ><svg><use href="#i-sun" /></svg>24 °C</span
+          >
+          <span
+            ><svg><use href="#i-wind" /></svg>8 km/h</span
+          >
+        </div>
+        <div class="compass" aria-hidden="true">
+          <b>N</b>
+          <div id="needle"></div>
+        </div>
+        <div class="camera-tools controls">
+          <button class="icon" id="zoomIn" aria-label="Zoom avant" title="Zoom avant">
+            <svg><use href="#i-plus" /></svg>
+          </button>
+          <button class="icon" id="zoomOut" aria-label="Zoom arrière" title="Zoom arrière">
+            <svg><use href="#i-minus" /></svg>
+          </button>
+          <hr />
+          <button class="icon" id="rotateLeft" aria-label="Tourner à gauche" title="Tourner à gauche">
+            <svg><use href="#i-rotate" /></svg>
+          </button>
+          <button class="icon" id="rotateRight" aria-label="Tourner à droite" title="Tourner à droite">
+            <svg class="flip"><use href="#i-rotate" /></svg>
+          </button>
+          <button class="icon" id="resetCamera" aria-label="Recentrer la vue" title="Recentrer la vue">
+            <svg><use href="#i-target" /></svg>
+          </button>
+        </div>
+        <div class="legend">
+          <span><i></i><b id="legendFirst">Culture saine</b></span>
+          <span><i></i><b id="legendSecond">À vérifier</b></span>
+          <small id="legendHelp">Sélectionnez un repère</small>
+        </div>
+        <div class="map-foot">
+          <span id="modeFootnote">Simulation</span>
+          <span class="hint"
+            ><svg><use href="#i-mouse" /></svg>Glisser pour pivoter · Molette pour zoomer</span
+          >
+          <span id="gamepadStatus" role="status" title="Branchez une manette et appuyez sur un bouton."
+            >Manette déconnectée</span
+          >
+        </div>
+        <aside id="gamepadHelp" hidden>
+          <b>Logitech Extreme 3D Pro</b>
+          <span>Dirigez le drone avec le manche et réglez l’altitude avec la glissière.</span>
+          <span>Bouton 2 · Manuel ou automatique</span><span>Bouton 1 · Capturer la photo proche</span>
+          <button id="closeGamepadHelp" class="icon" aria-label="Fermer">
+            <svg><use href="#i-cross" /></svg>
+          </button>
+        </aside>
+      </section>
+
+      <section class="mission-control" aria-label="Commandes du drone virtuel">
+        <div class="drone-icon">
+          <svg><use href="#i-drone" /></svg>
+        </div>
+        <div class="mission-title">
+          <b id="sceneState">Drone en attente</b>
+          <small id="missionLabel">Scout 01 · Survol automatique</small>
+        </div>
+        <div class="mission-track">
+          <div><span id="progressText">Prêt au décollage</span><b id="progressPercent">0 %</b></div>
+          <div class="track-line"><span id="progressFill"></span></div>
+        </div>
+        <button id="startMission" class="launch">
+          <svg><use href="#i-play" /></svg><span>Lancer le survol</span>
+        </button>
+        <button
+          id="resetMission"
+          class="icon"
+          title="Réinitialiser la mission"
+          aria-label="Réinitialiser la mission"
+        >
+          <svg><use href="#i-rotate" /></svg>
+        </button>
+      </section>
+
+      <aside class="inspector" id="inspector">
+        <div class="panel-title">
+          <h2>Observation <span id="observationNum">01</span></h2>
+          <button class="icon" id="previousZone" aria-label="Observation précédente">
+            <svg class="flip"><use href="#i-next" /></svg>
+          </button>
+          <button class="icon" id="nextZone" aria-label="Observation suivante">
+            <svg><use href="#i-next" /></svg>
+          </button>
+        </div>
+        <div class="leaf-window">
+          <img class="leaf-art" src="vendor/zone-a.jpg" alt="Exemple de taches sur une feuille de tomate" />
+          <img id="terrainPhotoPreview" alt="Photo sélectionnée sur le terrain" hidden />
+          <span id="observationKind">Simulation</span>
+          <span id="leafIndex">A–04</span>
+          <div class="reticle" aria-hidden="true"></div>
+        </div>
+        <div class="diagnosis" aria-live="polite">
+          <span id="riskLabel">À vérifier</span>
+          <h3 id="diagTitle">Alternariose suspectée</h3>
+          <p id="diagSummary">Des taches foliaires ont été signalées dans la zone A.</p>
+        </div>
+        <div class="confidence-row">
+          <span id="confidenceLabel">Confiance simulée</span><b id="confidence">91 %</b>
+        </div>
+        <div class="confidence-track"><span id="confidenceBar"></span></div>
+        <dl class="diag-meta">
+          <div>
+            <dt id="zoneLabel">Zone</dt>
+            <dd id="zoneValue">A · Rang 04</dd>
+          </div>
+          <div>
+            <dt id="plantsLabel">Plants</dt>
+            <dd id="plantsValue">06</dd>
+          </div>
+          <div>
+            <dt id="priorityLabel">Priorité</dt>
+            <dd id="priorityValue">Haute</dd>
+          </div>
+        </dl>
+        <div class="inspector-actions">
+          <button class="launch" id="detailBtn">
+            Examiner la zone <svg><use href="#i-arrow" /></svg>
+          </button>
+          <button id="movePhoto" hidden>
+            <svg><use href="#i-target" /></svg>Déplacer la photo
+          </button>
+          <button id="addPhotos">
+            <svg><use href="#i-upload" /></svg>Ajouter des photos <span id="photoCount"></span>
+          </button>
+        </div>
+      </aside>
+    </main>
+    <dialog id="detailDialog">
+      <button class="close-dialog" data-close aria-label="Fermer">
+        <svg><use href="#i-cross" /></svg></button
+      ><span class="eyebrow">Détail de l’observation</span>
+      <h2 id="detailTitle">Zone A</h2>
+      <p id="detailText"></p>
+      <div class="detail-facts" id="detailFacts"></div>
+      <div class="advice">
+        <svg><use href="#i-leaf" /></svg>
+        <div>
+          <b>Prochaine observation</b>
+          <p id="detailAdvice"></p>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Les images, mesures et diagnostics de cet univers sont fictifs. Ils ne constituent pas un diagnostic
+        agronomique.
+      </p>
+      <button class="launch full" data-close>Revenir à la parcelle</button>
+    </dialog>
+    <dialog id="labDialog">
+      <button class="close-dialog" data-close aria-label="Fermer">
+        <svg><use href="#i-cross" /></svg></button
+      ><span class="eyebrow">Laboratoire</span>
+      <h2>Photos de terrain</h2>
+      <p>
+        Ajoutez des photos de feuilles à la parcelle. Le drone visitera chaque emplacement et affichera la photo
+        capturée.
+      </p>
+      <div class="model-pending">
+        <svg><use href="#i-chip" /></svg>
+        <div>
+          <b>CNN entraîné · analyse locale</b>
+          <p>
+            Lancez le survol : chaque photo sera analysée par le CNN. La classe prédite et son score
+            apparaîtront sur la parcelle.
+          </p>
+        </div>
+      </div>
+      <label class="upload-zone" for="photoInput"
+        ><svg><use href="#i-upload" /></svg><b>Importer des photos</b
+        ><span>12 photos maximum · JPG, PNG, WebP · 10 Mo / photo</span
+        ><input type="file" id="photoInput" multiple accept="image/jpeg,image/png,image/webp"
+      /></label>
+      <div id="terrainPhotoList" class="terrain-photo-list"></div>
+      <p class="local-note">
+        Les images sont envoyées au serveur local pour analyse, avec conservation locale d’une miniature et du
+        résultat dans l’historique administrateur. Les originaux ne sont pas conservés.
+      </p>
+      <button class="launch full" id="launchPhotoMission">Revenir à la parcelle</button
+      ><button class="clear-photos" id="clearPhotos" hidden>Retirer les photos et revenir à la démo</button>
+    </dialog>
+    <dialog id="missionsDialog">
+      <button class="close-dialog" data-close aria-label="Fermer">
+        <svg><use href="#i-cross" /></svg></button
+      ><span class="eyebrow">Exploration 3D</span>
+      <h2>Mes missions</h2>
+      <p>Retrouvez les survols terminés pendant cette session.</p>
+      <div id="missionHistory"></div>
+      <button class="launch full" id="backToFlight">
+        Explorer la parcelle <svg><use href="#i-arrow" /></svg>
+      </button>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Données locales et secrets (clé API, mot de passe, base SQLite)
+data/
+dev/data/
+*.sqlite3
+.env
+
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dataset et checkpoints trop lourds pour GitHub
+archive/maladie/
+archive/plant_cnn/runs/resnet18/

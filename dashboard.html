@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b3027">
+  <title>AgriVision · Tableau de bord</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230c3229'/%3E%3Cpath fill='%23c3f479' d='M8 29Q2 8 31 5Q31 29 11 29L24 13Z'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="/vendor/dm-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="brand" viewBox="0 0 36 36">
+      <path fill="currentColor" stroke="none" d="M10 30C2 14 16 4 34 3c0 15-5 27-21 27 4-8 8-12 14-18-7 4-13 10-17 18Z"/>
+      <path fill="currentColor" stroke="none" d="M7 24C1 21 0 14 2 7c3 1 7 3 9 6-3 4-4 7-4 11Z"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C1 8 10 3 21 3c0 12-5 17-13 15M3 21l12-12"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5q-2 0-2 2v3m13-5h3q2 0 2 2v3M3 16v3q0 2 2 2h3m13-5v3q0 2-2 2h-3M3 12h18"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6.5h3L9 4h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M3 4v5h5M3 9a9 9 0 1 1 .1 6M12 7v5l3.5 2"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h4m5 0h7M4 17h8m5 0h3"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3q1 9 9 10-8 1-9 9-1-8-8-9 7-1 8-10Zm9-2v6m-3-3h6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 9 3 3 5-5"/></symbol>
+    <symbol id="warn" viewBox="0 0 24 24"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0ZM12 9v4m0 4v-.2"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="m3 15 6-6 4 4 8-8m-6 0h6v6M4 20v-1m5 1v-5m5 5v-3m5 3v-6"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5m-9 5L3 7"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 1 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7Zm5 10q2 3 4 0"/></symbol>
+    <symbol id="logout-icon" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3 10-10"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><path d="m20 11-9 9a5 5 0 0 1-7-7L14 3a3.5 3.5 0 0 1 5 5L9 18a2 2 0 0 1-3-3l9-9"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 14v3"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </defs>
+</svg>
+
+<aside class="sidebar" id="navigation">
+  <a class="brand" href="/"><svg><use href="#brand"/></svg>AgriVision</a>
+  <nav aria-label="Navigation principale">
+    <button data-page="overview"><svg><use href="#grid"/></svg>Tableau de bord</button>
+    <button data-upload><svg><use href="#scan"/></svg>Analyse de feuilles</button>
+    <button data-page="detections"><svg><use href="#clock"/></svg>Historique</button>
+    <button data-page="assistant"><svg><use href="#spark"/></svg>Assistant AURA</button>
+    <a href="/explore"><svg><use href="#cube"/></svg>Exploration 3D</a>
+    <hr>
+    <button data-page="sources"><svg><use href="#book"/></svg>Sources</button>
+    <button data-page="settings"><svg><use href="#settings"/></svg>Paramètres</button>
+  </nav>
+  <a class="field" href="/explore">
+    <svg><use href="#cube"/></svg>
+    <strong>Parcelle virtuelle</strong>
+    <span>Explorer en 3D <svg><use href="#arrow"/></svg></span>
+  </a>
+  <div class="account">
+    <span class="avatar">A</span>
+    <b>Administrateur</b>
+    <button class="icon-button" id="logout" aria-label="Déconnexion" title="Déconnexion"><svg><use href="#logout-icon"/></svg></button>
+  </div>
+</aside>
+<button id="shade" aria-label="Fermer le menu" tabindex="-1" hidden></button>
+<div class="shell">
+  <header class="topbar">
+    <button id="menuButton" class="icon-button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    <h1 id="breadcrumb">Tableau de bord</h1>
+    <div class="today"><svg><use href="#calendar"/></svg><time id="today"></time></div>
+    <button id="notifications" class="icon-button" aria-label="Analyses à examiner" title="Analyses à examiner"><svg><use href="#bell"/></svg></button>
+  </header>
+  <main>
+    <section class="page" id="page-overview">
+      <div class="banner">
+        <h2>Surveillez la santé de vos cultures</h2>
+        <p>Identifiez les maladies à partir d’une photo de feuille.</p>
+        <button class="primary" data-upload><svg><use href="#camera"/></svg>Analyser une feuille</button>
+        <span class="target" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="metrics">
+        <article><span class="metric-icon"><svg><use href="#scan"/></svg></span><div><b id="statTotal">—</b>Analyses totales</div></article>
+        <article><span class="metric-icon"><svg><use href="#warn"/></svg></span><div><b id="statDiseased">—</b>Cas suspects</div></article>
+        <article><span class="metric-icon"><svg><use href="#shield"/></svg></span><div><b id="statHealthy">—</b>Feuilles saines</div></article>
+        <article title="Part des feuilles classées saines parmi les analyses"><span class="metric-icon"><svg><use href="#chart"/></svg></span><div><b id="statScore">—</b>Taux de santé</div></article>
+      </div>
+      <div class="charts">
+        <article class="card">
+          <div class="card-head">
+            <h2>Évolution des détections</h2>
+            <select id="period" aria-label="Période du graphique">
+              <option value="7">7 jours</option><option value="14">14 jours</option><option value="30">30 jours</option>
+            </select>
+          </div>
+          <div class="legend"><span>Feuilles saines</span><span>Maladies suspectées</span></div>
+          <div id="activityChart"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2>Analyses par culture</h2></div>
+          <div id="cropDistribution"></div>
+        </article>
+      </div>
+      <article class="card recent">
+        <div class="card-head">
+          <h2>Dernières analyses</h2>
+          <button class="text-button" data-page="detections">Voir tout <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div id="recentTable"></div>
+      </article>
+    </section>
+
+    <section class="page" id="page-detections" hidden>
+      <div class="actions">
+        <button class="primary" data-upload><svg><use href="#camera"/></svg>Analyser une feuille</button>
+        <a class="secondary" href="/api/admin/export" download="aura-detections.csv"><svg><use href="#download"/></svg>Exporter CSV</a>
+        <button class="secondary" id="summaryReport" title="Gemini rédige le bilan PDF de toutes les analyses, puis il est envoyé à l’endpoint"><svg><use href="#spark"/></svg>Rapport global PDF · Gemini</button>
+      </div>
+      <article class="card">
+        <div class="filters">
+          <label class="search"><svg><use href="#search-icon"/></svg><input type="search" id="search" placeholder="Rechercher une maladie, un fichier…" aria-label="Rechercher une analyse"></label>
+          <select id="cropFilter" aria-label="Filtrer par culture"><option value="">Toutes les cultures</option><option>Tomate</option><option>Pomme de terre</option><option>Poivron</option></select>
+          <select id="stateFilter" aria-label="Filtrer par état"><option value="">Tous les états</option><option value="disease">Maladie suspectée</option><option value="healthy">Classée saine</option><option value="pending">À examiner</option></select>
+        </div>
+        <div id="detectionTable"></div>
+      </article>
+    </section>
+
+    <section class="page" id="page-sources" hidden>
+      <p class="notice">Synthèses françaises de références universitaires consultées le 24 novembre 2026. Adaptez les recommandations américaines aux conditions locales et vérifiez les homologations au Maroc.</p>
+      <div id="sourceLibrary"></div>
+    </section>
+
+    <section class="page" id="page-settings" hidden>
+      <div class="settings-grid">
+        <article class="card">
+          <h2>Configuration Gemini</h2>
+          <p id="settingsStatus"></p>
+          <form id="settingsForm">
+            <label for="apiKey">Clé API Gemini</label>
+            <input type="password" id="apiKey" autocomplete="new-password" placeholder="Saisissez votre clé API">
+            <label for="model">Identifiant du modèle</label>
+            <input id="model" value="gemini-3.1-flash-lite" required pattern="gemini-[a-zA-Z0-9._\-]+">
+            <div class="actions">
+              <button class="primary" type="submit">Enregistrer</button>
+              <button type="button" class="secondary" id="testGemini">Tester la connexion</button>
+            </div>
+            <p id="settingsFeedback" role="status"></p>
+          </form>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Obtenir une clé dans Google AI Studio ↗</a>
+        </article>
+        <article class="card">
+          <h2>Rapports PDF · Gemini</h2>
+          <p id="reportStatus"></p>
+          <form id="reportSettingsForm">
+            <p>Les rapports utilisent la clé Gemini de l’assistant (carte ci-dessus).</p>
+            <label for="reportModel">Modèle Gemini des rapports (vide = modèle de l’assistant)</label>
+            <input id="reportModel" placeholder="gemini-3.1-flash-lite" pattern="gemini-[a-zA-Z0-9._\-]+">
+            <label for="reportEndpoint">Endpoint de réception des rapports</label>
+            <input type="url" id="reportEndpoint" placeholder="https://exemple.com/api/rapports">
+            <label for="reportToken">Jeton de l’endpoint (facultatif, envoyé en Bearer)</label>
+            <input type="password" id="reportToken" autocomplete="new-password" placeholder="Laisser vide si non requis">
+            <div class="actions">
+              <button class="primary" type="submit">Enregistrer</button>
+              <button type="button" class="secondary" id="testGemini">Tester Gemini</button>
+              <button type="button" class="text-button danger" id="removeToken">Retirer le jeton</button>
+            </div>
+            <p id="reportFeedback" role="status"></p>
+          </form>
+          <p>Le PDF est envoyé en <code>multipart/form-data</code> (champ <code>file</code>) et une copie est gardée sur ce PC. Gemini reçoit les résultats du CNN et les fiches documentaires, jamais les photos.</p>
+        </article>
+        <article class="card">
+          <h2>Confidentialité des analyses</h2>
+          <p>Les photos, les miniatures et la clé sont conservées sur ce PC. Le chatbot Streamlit utilise la même configuration.</p>
+          <p>Gemini reçoit vos questions, les messages récents, la classe et le score de l’analyse sélectionnée, ainsi que les fiches documentaires consultées. Les appels utilisent le quota et la tarification de votre compte.</p>
+          <p>Sans clé, AURA consulte la bibliothèque de sources en mode documentaire.</p>
+          <button class="text-button danger" id="removeKey">Retirer la clé enregistrée</button>
+        </article>
+      </div>
+    </section>
+
+    <aside class="card assistant" id="assistant" aria-label="Assistant AURA">
+      <header>
+        <span class="spark"><svg><use href="#spark"/></svg></span>
+        <div><h2>AURA</h2><small>Assistant agronomique</small></div>
+        <a class="icon-button" id="streamlit" href="/assistant" target="_blank" rel="noopener" aria-label="Ouvrir AURA dans Streamlit" title="Ouvrir AURA dans Streamlit" hidden><svg><use href="#diagonal"/></svg></a>
+        <button class="icon-button" id="minimize" aria-label="Réduire l’assistant" title="Réduire"><svg><use href="#minus"/></svg></button>
+        <button class="icon-button" id="expandChat" aria-label="Agrandir l’assistant" title="Agrandir"><svg><use href="#expand"/></svg></button>
+      </header>
+      <div id="chatMessages">
+        <div id="welcome">
+          <h3>Bonjour, je suis AURA.</h3>
+          <p>Je peux vous aider à comprendre une analyse ou à reconnaître les signes d’une maladie.</p>
+          <div class="prompts">
+            <button data-prompt="Comment reconnaître le mildiou de la tomate ?">Reconnaître le mildiou de la tomate<svg><use href="#diagonal"/></svg></button>
+            <button data-prompt="Comment prévenir l’alternariose de la pomme de terre ?">Prévenir l’alternariose<svg><use href="#diagonal"/></svg></button>
+            <button data-prompt="Que faire face aux taches bactériennes du poivron ?">Taches sur le poivron<svg><use href="#diagonal"/></svg></button>
+          </div>
+        </div>
+        <div id="chatLog" role="log" aria-label="Conversation"></div>
+      </div>
+      <form id="inlineChat">
+        <div id="attachment" hidden>
+          <select id="chatDetection" aria-label="Analyse associée"></select>
+          <button class="icon-button" type="button" id="detach" aria-label="Retirer l’analyse"><svg><use href="#close"/></svg></button>
+        </div>
+        <div class="composer">
+          <textarea rows="2" id="question" maxlength="2000" required aria-label="Question à AURA" placeholder="Posez votre question à AURA…"></textarea>
+          <div>
+            <button class="icon-button" id="attach" type="button" title="Joindre une analyse" aria-label="Joindre une analyse"><svg><use href="#clip"/></svg></button>
+            <button class="icon-button" id="sendChat" aria-label="Envoyer la question"><svg><use href="#send"/></svg></button>
+          </div>
+        </div>
+      </form>
+    </aside>
+    <button id="restoreChat" class="primary" hidden><svg><use href="#spark"/></svg>AURA</button>
+  </main>
+</div>
+
+<input type="file" id="uploadInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<dialog id="authDialog" aria-labelledby="authTitle">
+  <div class="auth-art">
+    <div class="brand"><svg><use href="#brand"/></svg>AgriVision</div>
+    <h2>Surveillez la santé<br>de vos cultures.</h2>
+  </div>
+  <div class="auth-form">
+    <h2 id="authTitle">Connexion</h2>
+    <p id="authText"></p>
+    <form id="authForm">
+      <label for="password">Mot de passe administrateur</label>
+      <div class="password-field">
+        <svg><use href="#lock"/></svg>
+        <input id="password" type="password" autocomplete="current-password" required maxlength="256" autofocus>
+        <button id="reveal" type="button" class="icon-button" aria-label="Afficher le mot de passe" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+      </div>
+      <p id="authError" role="alert"></p>
+      <button class="primary" id="authSubmit"><span>Se connecter</span><svg><use href="#arrow"/></svg></button>
+    </form>
+    <a href="/explore"><svg><use href="#cube"/></svg>Explorer la parcelle en 3D</a>
+  </div>
+</dialog>
+<dialog id="detectionDialog" aria-labelledby="detailTitle">
+  <button class="icon-button" id="closeDetection" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+  <div id="detectionDetails"></div>
+</dialog>
+<dialog id="reportDialog" aria-labelledby="reportTitle">
+  <button class="icon-button" id="closeReport" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+  <h2 id="reportTitle">Rapport PDF</h2>
+  <p id="reportMessage" role="status"></p>
+  <div class="actions"><a class="primary" id="reportLink" href="#" target="_blank" rel="noopener" hidden><svg><use href="#download"/></svg>Ouvrir le PDF</a></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

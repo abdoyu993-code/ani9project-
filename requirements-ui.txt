@@ -1,0 +1,6 @@
+# Install into the existing CNN environment (torch, numpy and Pillow already required).
+fastapi==0.165.0
+uvicorn==0.54.0
+streamlit==1.67.0
+requests>=2.32,<3
+fpdf2==2.9.0
